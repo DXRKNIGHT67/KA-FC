@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#080808" />
+  <title>KA FC</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <button class="brand-button" data-page="home" aria-label="Go home">
+        <img src="ka-fc-logo.jpeg" alt="KA FC logo" class="mini-logo" />
+        <span>KA FC</span>
+      </button>
+    </header>
+
+    <main>
+      <section id="home" class="page active">
+        <div class="hero">
+          <img src="ka-fc-logo.jpeg" alt="KA FC club logo" class="hero-logo" />
+          <p class="eyebrow">WELCOME TO</p>
+          <h1>KA FC</h1>
+          <p class="subtitle">Try out. Stand out. Join the team.</p>
+        </div>
+
+        <div class="menu-grid">
+          <button class="menu-card" data-page="tryouts">
+            <span class="menu-icon">⚽</span>
+            <span>
+              <strong>KA FC Tryouts</strong>
+              <small>View upcoming dates and times</small>
+            </span>
+            <span class="arrow">›</span>
+          </button>
+
+          <button class="menu-card" data-page="application">
+            <span class="menu-icon">📝</span>
+            <span>
+              <strong>Tryout</strong>
+              <small>Send your application</small>
+            </span>
+            <span class="arrow">›</span>
+          </button>
+
+          <button class="menu-card" data-page="team">
+            <span class="menu-icon">👥</span>
+            <span>
+              <strong>Meet the Team</strong>
+              <small>Owners, staff and players</small>
+            </span>
+            <span class="arrow">›</span>
+          </button>
+        </div>
+
+        <p class="footer-text">© <span id="year"></span> KA FC</p>
+      </section>
+
+      <section id="tryouts" class="page">
+        <button class="back-button" data-page="home">← Back</button>
+        <div class="section-heading">
+          <p class="eyebrow">UPCOMING</p>
+          <h2>KA FC Tryouts</h2>
+          <p>Times are posted by the club owners.</p>
+        </div>
+        <div id="tryout-list" class="stack"></div>
+      </section>
+
+      <section id="application" class="page">
+        <button class="back-button" data-page="home">← Back</button>
+        <div class="section-heading">
+          <p class="eyebrow">JOIN KA FC</p>
+          <h2>Tryout Application</h2>
+          <p>Complete the form and the owners will review it.</p>
+        </div>
+
+        <form id="application-form" class="form-card">
+          <label>
+            What's your Discord? <span class="required">*</span>
+            <input id="discord" type="text" placeholder="example_user" required maxlength="60" />
+          </label>
+
+          <label>
+            What's your TikTok or YouTube?
+            <input id="social" type="text" placeholder="@username or channel link" maxlength="180" />
+          </label>
+
+          <label>
+            What's your rating?
+            <input id="rating" type="number" placeholder="For example: 85" min="1" max="100" required />
+          </label>
+
+          <button type="submit" class="primary-button">Submit application</button>
+          <p id="application-message" class="form-message" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section id="team" class="page">
+        <button class="back-button" data-page="home">← Back</button>
+        <div class="section-heading">
+          <p class="eyebrow">THE PEOPLE BEHIND</p>
+          <h2>Meet the Team</h2>
+          <p>Owners, staff and players representing KA FC.</p>
+        </div>
+        <div id="team-list" class="team-grid"></div>
+      </section>
+
+      <section id="admin-login" class="page">
+        <button class="back-button" data-page="home">← Back</button>
+        <div class="section-heading">
+          <p class="eyebrow">OWNERS ONLY</p>
+          <h2>Admin Login</h2>
+          <p>Sign in to manage the website.</p>
+        </div>
+
+        <form id="login-form" class="form-card">
+          <label>
+            Username
+            <input id="admin-username" type="text" autocomplete="username" required />
+          </label>
+          <label>
+            Password
+            <input id="admin-password" type="password" autocomplete="current-password" required />
+          </label>
+          <button type="submit" class="primary-button">Login</button>
+          <p id="login-message" class="form-message" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section id="admin-dashboard" class="page">
+        <div class="dashboard-header">
+          <div>
+            <p class="eyebrow">KA FC CONTROL ROOM</p>
+            <h2 id="welcome-admin">Admin Dashboard</h2>
+          </div>
+          <button id="logout-button" class="secondary-button">Log out</button>
+        </div>
+
+        <div class="admin-tabs">
+          <button class="admin-tab active" data-admin-panel="manage-tryouts">Tryouts</button>
+          <button class="admin-tab" data-admin-panel="manage-applications">Applications</button>
+          <button class="admin-tab" data-admin-panel="manage-team">Team</button>
+        </div>
+
+        <div id="manage-tryouts" class="admin-panel active">
+          <div class="admin-card">
+            <h3>Add tryout time</h3>
+            <form id="tryout-form" class="compact-form">
+              <input id="tryout-title" type="text" placeholder="Title, e.g. Open Tryout" required />
+              <input id="tryout-date" type="date" required />
+              <input id="tryout-time" type="time" required />
+              <input id="tryout-notes" type="text" placeholder="Optional notes" />
+              <button type="submit" class="primary-button">Add tryout</button>
+            </form>
+          </div>
+          <div id="admin-tryout-list" class="stack"></div>
+        </div>
+
+        <div id="manage-applications" class="admin-panel">
+          <div id="application-list" class="stack"></div>
+        </div>
+
+        <div id="manage-team" class="admin-panel">
+          <div class="admin-card">
+            <h3>Add team member</h3>
+            <form id="team-form" class="compact-form">
+              <input id="member-name" type="text" placeholder="Name" required />
+              <input id="member-role" type="text" placeholder="Role, e.g. Owner" required />
+              <input id="member-photo" type="file" accept="image/png,image/jpeg,image/webp" />
+              <button type="submit" class="primary-button">Add member</button>
+            </form>
+            <p class="hint">Upload a JPG, PNG or WebP photo. Maximum recommended size: 5 MB.</p>
+          </div>
+          <div id="admin-team-list" class="stack"></div>
+        </div>
+      </section>
+    </main>
+
+    <button id="admin-corner-button" class="admin-corner-button" aria-label="Open admin login">
+      <span>KA</span>
+    </button>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
